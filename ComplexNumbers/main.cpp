@@ -69,8 +69,36 @@ struct ComplexNumbers {
     return *this = *this / z;
   }
 
-  ComplexNumbers operator==(ComplexNumbers &z){
-    
+  bool operator==(ComplexNumbers &z){
+    if(real == z.real && imag == z.imag){
+      return true;
+    }
+    return false;
+  }
+
+  bool operator!=(ComplexNumbers &z){
+    if(real == z.real && imag == z.imag){
+      return false;
+    }
+    return true;
+  }
+
+  ComplexNumbers &operator++(){
+    real++;
+    return *this;
+  }
+
+  ComplexNumbers operator++(int){
+    return ++*this;
+  }
+
+  ComplexNumbers &operator--(){
+    real--;
+    return *this;
+  }
+
+  ComplexNumbers operator--(int){
+    return --*this;
   }
 
   friend std::ostream &operator<<(std::ostream &os, const ComplexNumbers &z) {
@@ -91,5 +119,15 @@ int main (int argc, char *argv[]) {
   std::cout << z*2 << '\n';
   std::cout << z1/3 << '\n';
 
+  if(z == z1){
+    std::cout << "TRUE" << '\n';
+  }
+
+  else std::cout << "FALSE" << '\n';
+
+
+  std::cout << z++ << " " << ++z1 << '\n';
+
+  std::cout << --z << " " << z1-- << '\n';
   return 0;
 }
